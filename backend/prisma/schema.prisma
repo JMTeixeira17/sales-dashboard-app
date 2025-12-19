@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+model Sale {
+  id          Int      @id @default(autoincrement())
+  amount      Float
+  date        DateTime
+  description String?
+  createdAt   DateTime @default(now())
+
+  @@index([date])
+  @@map("sales")
+}
+
+model DailySnapshot {
+  id               Int      @id @default(autoincrement())
+  date             DateTime @unique @db.Date
+  totalSales       Float    @map("total_sales")
+  transactionCount Int      @map("transaction_count")
+  averageAmount    Float    @map("average_amount")
+  createdAt        DateTime @default(now())
+
+  @@index([date])
+  @@map("daily_snapshots")
+}
